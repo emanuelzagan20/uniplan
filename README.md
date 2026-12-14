@@ -34,12 +34,13 @@ See [docs/dev-environment.md](docs/dev-environment.md) for details.
 
 After creating a public GitHub repository and pushing the `main` branch, enable **Settings → Pages → GitHub Actions**. The workflow in `.github/workflows/deploy-pages.yml` builds and publishes `dist/`.
 
-Published URL: `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` (replace both placeholders after deployment).
+Published URL: `https://emanuelzagan20.github.io/uniplan/`(replace both placeholders after deployment).
 
 ## Project documentation
 
-- `docs/state.md` — current state and next tasks.
-- `docs/decisions.md` — architectural decisions.
-- `docs/specs/` — approved feature specifications.
-- `docs/mockups/` — screen mockups for the project.
-- `docs/ai-log.md` — complete honestly as work is done; do not claim manual verification or passing tests that you have not performed.
+* `docs/state.md` — current state and next tasks.
+* `docs/decisions.md` — architectural decisions.
+* `docs/specs/` — approved feature specifications.
+* `docs/mockups/` — screen mockups for the project.
+* `docs/ai-log.md` — complete honestly as work is done; do not claim manual verification or passing tests that you have not performed.
+
