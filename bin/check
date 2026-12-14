@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+if ! docker compose ps --status running --services 2>/dev/null | grep -qx app; then
+  echo "The app container is not running. Start it with: docker compose up -d" >&2
+  exit 1
+fi
+
+echo "[Project] Building the Vue application inside Docker..."
+docker compose exec -T app yarn build
+
+echo "[Project] Build passed."

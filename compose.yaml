@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .docker
+    stdin_open: true
+    tty: true
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "100"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/.git/
+      - /app/node_modules/
+    working_dir: /app
+    user: "1000:1000"
+    command: sh -c "yarn install && yarn dev"
