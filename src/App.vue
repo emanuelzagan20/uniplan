@@ -1,18 +1,28 @@
 <script setup>
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
 import AppHeader from './components/AppHeader.vue'
 import { useTasks } from './composables/useTasks'
+import { useAuth } from './composables/useAuth'
 
 const route = useRoute()
+const router = useRouter()
 const { activeTasks } = useTasks()
+const { logout } = useAuth()
+
 function handleSearch(query) {
   if (query) window.alert(`Search is a prototype feature. You searched for: ${query}`)
+}
+
+function handleLogout() {
+  logout()
+  router.replace({ name: 'login' })
 }
 </script>
 
 <template>
-  <div class="min-h-screen bg-canvas lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+  <RouterView v-if="route.meta.layout === 'auth'" />
+  <div v-else class="min-h-screen bg-canvas lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
     <div class="hidden lg:fixed lg:inset-y-0 lg:block lg:w-[250px]"><AppSidebar :current-path="route.path" :task-count="activeTasks.length" /></div>
     <div class="lg:col-start-2">
       <div class="border-b border-line bg-white px-4 py-3 lg:hidden">
@@ -26,7 +36,7 @@ function handleSearch(query) {
           <RouterLink to="/courses" class="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold" :class="route.path === '/courses' ? 'bg-brand-50 text-brand-700' : 'bg-slate-50 text-slate-500'">My courses</RouterLink>
         </nav>
       </div>
-      <AppHeader :title="route.meta.title || 'UniPlan'" :subtitle="route.meta.subtitle || ''" @search="handleSearch" />
+      <AppHeader :title="route.meta.title || 'UniPlan'" :subtitle="route.meta.subtitle || ''" @search="handleSearch" @logout="handleLogout" />
       <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <RouterView />
       </main>
