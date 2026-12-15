@@ -34,7 +34,7 @@ See [docs/dev-environment.md](docs/dev-environment.md) for details.
 
 After creating a public GitHub repository and pushing the `main` branch, enable **Settings → Pages → GitHub Actions**. The workflow in `.github/workflows/deploy-pages.yml` builds and publishes `dist/`.
 
-Published URL: `https://emanuelzagan20.github.io/uniplan/`(replace both placeholders after deployment).
+Published URL: `https://emanuelzagan20.github.io/uniplan/`
 
 ## Project documentation
 
