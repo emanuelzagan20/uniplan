@@ -1,9 +1,12 @@
 <script setup>
-defineProps({ currentPath: { type: String, default: '/' } })
+defineProps({
+  currentPath: { type: String, default: '/' },
+  taskCount: { type: Number, default: 0 },
+})
 const emit = defineEmits(['navigate'])
 const links = [
   { label: 'Dashboard', to: '/', icon: 'bi-grid-1x2' },
-  { label: 'My tasks', to: '/tasks', icon: 'bi-check2-square', badge: '4' },
+  { label: 'My tasks', to: '/tasks', icon: 'bi-check2-square', showTaskCount: true },
   { label: 'My courses', to: '/courses', icon: 'bi-journals' },
 ]
 </script>
@@ -21,7 +24,7 @@ const links = [
         :class="currentPath === link.to ? 'bg-brand-50 text-brand-700' : 'text-slate-500 hover:bg-slate-50 hover:text-ink'"
         @click="emit('navigate', link.to)">
         <span class="flex items-center gap-3"><i class="bi text-base" :class="link.icon"></i>{{ link.label }}</span>
-        <span v-if="link.badge" class="rounded-full bg-white px-2 py-0.5 text-xs text-slate-500">{{ link.badge }}</span>
+        <span v-if="link.showTaskCount" class="rounded-full bg-white px-2 py-0.5 text-xs text-slate-500">{{ taskCount }}</span>
       </RouterLink>
     </nav>
     <div class="mt-auto rounded-2xl bg-brand-50 p-4">

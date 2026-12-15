@@ -2,8 +2,10 @@
 import { useRoute } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
 import AppHeader from './components/AppHeader.vue'
+import { useTasks } from './composables/useTasks'
 
 const route = useRoute()
+const { activeTasks } = useTasks()
 function handleSearch(query) {
   if (query) window.alert(`Search is a prototype feature. You searched for: ${query}`)
 }
@@ -11,7 +13,7 @@ function handleSearch(query) {
 
 <template>
   <div class="min-h-screen bg-canvas lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
-    <div class="hidden lg:fixed lg:inset-y-0 lg:block lg:w-[250px]"><AppSidebar :current-path="route.path" /></div>
+    <div class="hidden lg:fixed lg:inset-y-0 lg:block lg:w-[250px]"><AppSidebar :current-path="route.path" :task-count="activeTasks.length" /></div>
     <div class="lg:col-start-2">
       <div class="border-b border-line bg-white px-4 py-3 lg:hidden">
         <div class="mb-3 flex items-center gap-2">
